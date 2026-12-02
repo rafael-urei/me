@@ -1,5 +1,5 @@
 const STATIC_FILE_EXTENSION_PATTERN =
-	/\.(?:avif|bmp|css|gif|ico|jpeg|jpg|js|json|map|mp4|png|svg|txt|webm|webp|woff2?|xml)$/i;
+	/\.(?:avif|bmp|css|gif|glb|gltf|ico|jpeg|jpg|js|json|map|mp4|png|svg|txt|webm|webp|woff2?|xml)$/i;
 
 export function isStaticAssetPath(pathname: string): boolean {
 	return (

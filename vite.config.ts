@@ -18,7 +18,7 @@ export default defineConfig({
 				{ match: '/manifest.webmanifest', exclude: true },
 				{ match: '/site.webmanifest', exclude: true },
 				{ match: '/sitemap.xml', exclude: true },
-				{ match: '/:path(.*).:ext(avif|bmp|css|gif|ico|jpeg|jpg|js|json|map|mp4|png|svg|txt|webm|webp|woff|woff2|xml)', exclude: true }
+				{ match: '/:path(.*).:ext(avif|bmp|css|gif|glb|gltf|ico|jpeg|jpg|js|json|map|mp4|png|svg|txt|webm|webp|woff|woff2|xml)', exclude: true }
 			]
 		})
 	]
