@@ -1,42 +1,33 @@
-# sv
+# rafaelssurei.com.br
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Portfolio of Rafael Souza, frontend engineer (web and mobile).
 
-## Creating a project
+**Live:** [rafaelssurei.com.br](https://www.rafaelssurei.com.br) (PT-BR) · [rafaelssurei.com.br/en](https://www.rafaelssurei.com.br/en) (EN)
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Stack
 
-```sh
-# create a new project
-npx sv create my-app
-```
+- **SvelteKit 2 + Svelte 5** (runes), fully prerendered with `adapter-static` and deployed on Vercel
+- **Paraglide JS** for i18n, with URL-based locales: `/` for Portuguese, `/en` for English
+- **Tailwind CSS 4** and **shadcn-svelte** components
+- **Threlte** (Three.js) for the 3D background scene
+- Directional page transitions and swipe navigation on touch devices, with `prefers-reduced-motion` respected
 
-To recreate this project with the same configuration:
+## Where things live
 
-```sh
-# recreate this project
-bun x sv@0.15.1 create --template minimal --types ts --install bun .
-```
+| Path | What |
+|---|---|
+| `src/lib/data/portfolio.ts` | Profile, projects and experiments |
+| `messages/pt-BR.json`, `messages/en.json` | All copy, in both languages |
+| `src/lib/scenes/` | The 3D scene |
+| `static/cv/` | Résumé PDFs linked from the home page |
+| `vercel.json` | `cleanUrls`, so prerendered pages such as `/projects` load on direct access |
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
+## Running locally
 
 ```sh
-npm run build
+bun install
+bun run dev       # development server
+bun run build     # prerender to ./build
+bun run preview   # serve the production build
+bun run check     # svelte-check
 ```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.

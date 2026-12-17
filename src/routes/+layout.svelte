@@ -27,6 +27,7 @@
         getNavPages,
         getPageIndex,
         getSiblingHref,
+        siteUrl,
     } from "$lib/data/portfolio";
     import App from "$lib/scenes/app.svelte";
 
@@ -55,6 +56,23 @@
             homeLabel: m.app_nav_home(),
             primaryNavigationAria: m.app_nav_primary_aria(),
             languageSwitcherAria: m.app_language_switcher_aria(),
+        };
+    });
+    function absoluteUrl(path: string, locale: Locale) {
+        const localized = localizeHref(path, { locale });
+        const withoutTrailingSlash =
+            localized.length > 1 ? localized.replace(/\/$/, "") : localized;
+        return `${siteUrl}${withoutTrailingSlash}`;
+    }
+
+    const seo = $derived.by(() => {
+        return {
+            canonical: absoluteUrl(canonicalPath, currentLocale),
+            alternates: locales.map((locale) => ({
+                locale,
+                href: absoluteUrl(canonicalPath, locale),
+            })),
+            ogLocale: currentLocale === "en" ? "en_US" : "pt_BR",
         };
     });
     const routeLabel = $derived(
@@ -135,6 +153,24 @@
     <link rel="icon" href={favicon} />
     <title>{ui.metaTitle}</title>
     <meta content={ui.metaDescription} name="description" />
+    <link rel="canonical" href={seo.canonical} />
+    {#each seo.alternates as alternate (alternate.locale)}
+        <link rel="alternate" hreflang={alternate.locale} href={alternate.href} />
+    {/each}
+    <link
+        rel="alternate"
+        hreflang="x-default"
+        href={seo.alternates.find((alternate) => alternate.locale === "pt-BR")
+            ?.href}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={ui.brand} />
+    <meta property="og:title" content={ui.metaTitle} />
+    <meta property="og:description" content={ui.metaDescription} />
+    <meta property="og:url" content={seo.canonical} />
+    <meta property="og:image" content={`${siteUrl}/profile/portrait.jpeg`} />
+    <meta property="og:locale" content={seo.ogLocale} />
+    <meta name="twitter:card" content="summary" />
 </svelte:head>
 
 <ModeWatcher />

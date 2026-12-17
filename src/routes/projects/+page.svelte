@@ -7,10 +7,13 @@
     import { prefersReducedMotion } from "svelte/motion";
     import ProjectCard from "$lib/components/project-card.svelte";
     import { buttonVariants } from "$lib/components/ui/button";
-    import { getProjects } from "$lib/data/portfolio";
+    import { getExperiments, getProjects } from "$lib/data/portfolio";
     import { cn } from "$lib/utils";
 
     const projects = getProjects();
+    const featuredProjects = projects.filter((project) => project.featured);
+    const otherProjects = projects.filter((project) => !project.featured);
+    const experiments = getExperiments();
     const homeHref = resolve(localizeHref("/") as Pathname);
 </script>
 
@@ -24,6 +27,11 @@
             >
                 {m.app_projects_title()}
             </h1>
+            <p
+                class="max-w-160 text-sm leading-7 text-(--foreground-muted) sm:text-[0.96rem]"
+            >
+                {m.app_projects_intro()}
+            </p>
         </div>
 
         <div
@@ -45,15 +53,43 @@
         </div>
     </div>
 
+    {#each featuredProjects as project, index (project.slug)}
+        <ProjectCard
+            {project}
+            {index}
+            reducedMotion={prefersReducedMotion.current}
+        />
+    {/each}
+
     <div class="grid gap-6 xl:grid-cols-2">
-        {#each projects as project, index (project.slug)}
+        {#each otherProjects as project, index (project.slug)}
             <div class={cn(index % 2 === 1 ? "xl:translate-y-12" : "")}>
                 <ProjectCard
                     {project}
-                    {index}
+                    index={index + featuredProjects.length}
                     reducedMotion={prefersReducedMotion.current}
                 />
             </div>
         {/each}
     </div>
+
+    {#if experiments.length > 0}
+        <div class="grid gap-5 xl:mt-12">
+            <h2
+                class="text-[0.7rem] uppercase tracking-[0.3em] text-(--foreground-subtle) sm:text-xs"
+            >
+                {m.app_projects_experiments_title()}
+            </h2>
+
+            <div class="grid gap-6 xl:grid-cols-2">
+                {#each experiments as project, index (project.slug)}
+                    <ProjectCard
+                        {project}
+                        {index}
+                        reducedMotion={prefersReducedMotion.current}
+                    />
+                {/each}
+            </div>
+        </div>
+    {/if}
 </section>
