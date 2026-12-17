@@ -13,6 +13,11 @@ const config = {
 			base: "",
 			assets: "",
 		},
+		prerender: {
+			// The language switcher navigates with goto(), so the crawler never
+			// finds the /en pages on its own: list them explicitly.
+			entries: ["*", "/en", "/en/projects"],
+		},
 	},
 };
 

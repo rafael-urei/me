@@ -2,6 +2,7 @@
     import type { Pathname } from "$app/types";
     import { resolve } from "$app/paths";
     import ArrowRight from "lucide-svelte/icons/arrow-right";
+    import ArrowUpRight from "lucide-svelte/icons/arrow-up-right";
     import BriefcaseBusiness from "lucide-svelte/icons/briefcase-business";
     import Globe from "lucide-svelte/icons/globe";
     import Mail from "lucide-svelte/icons/mail";
@@ -39,6 +40,12 @@
             use:revealOnView={{ reducedMotion: prefersReducedMotion.current }}
         >
             <div class="grid gap-4">
+                <p
+                    class="text-[0.7rem] uppercase tracking-[0.3em] text-(--foreground-subtle) sm:text-xs"
+                >
+                    {profile.role}
+                </p>
+
                 <h1
                     class="max-w-[12ch] text-[clamp(2.8rem,12vw,7rem)] leading-[0.9] font-medium uppercase tracking-[-0.08em] text-foreground"
                 >
@@ -68,20 +75,34 @@
                     <Avatar size="lg" class="mt-3">
                         <AvatarImage alt={profile.name} src={profile.photo} />
                         <AvatarFallback>
-                            {profile.name.slice(0, 2)}
+                            {profile.initials}
                         </AvatarFallback>
                     </Avatar>
                     <p
                         class="mt-3 max-w-xl text-sm leading-7 text-(--foreground-muted) sm:text-[0.96rem]"
                     >
-                        "{profile.bio}"
+                        {profile.bio}
                     </p>
                 </div>
 
-                <a class={buttonVariants({ size: "lg" })} href={projectsHref}>
-                    {m.app_home_view_projects()}
-                    <ArrowRight class="size-4" />
-                </a>
+                <div class="flex flex-wrap gap-2 sm:flex-col sm:items-stretch">
+                    <a
+                        class={buttonVariants({ size: "lg" })}
+                        href={projectsHref}
+                    >
+                        {m.app_home_view_projects()}
+                        <ArrowRight class="size-4" />
+                    </a>
+                    <a
+                        class={buttonVariants({ variant: "outline", size: "lg" })}
+                        href={profile.resumeHref}
+                        rel="noopener"
+                        target="_blank"
+                    >
+                        {m.app_home_download_cv()}
+                        <ArrowUpRight class="size-4" />
+                    </a>
+                </div>
             </div>
 
             <Separator />
@@ -102,24 +123,21 @@
                     <p
                         class="text-[0.64rem] uppercase tracking-[0.26em] text-(--foreground-subtle)"
                     >
-                        {m.app_home_email()}
+                        {m.app_home_work_model()}
                     </p>
-                    <a
-                        class="mt-2 block text-sm text-foreground"
-                        href={`mailto:${profile.email}`}
-                    >
-                        {profile.email}
-                    </a>
+                    <p class="mt-2 text-sm text-foreground">
+                        {m.app_home_work_model_value()}
+                    </p>
                 </div>
 
                 <div>
                     <p
                         class="text-[0.64rem] uppercase tracking-[0.26em] text-(--foreground-subtle)"
                     >
-                        {m.app_home_best_on()}
+                        {m.app_home_stack()}
                     </p>
                     <p class="mt-2 text-sm text-foreground">
-                        {m.app_home_best_on_value()}
+                        {m.app_home_stack_value()}
                     </p>
                 </div>
             </div>
@@ -149,6 +167,7 @@
                     <a
                         class="flex items-center justify-between rounded-[1.35rem] border border-border bg-background/60 px-4 py-3 transition-colors duration-200 hover:bg-(--surface-2)/75"
                         href={social.href}
+                        rel="noopener"
                         target="_blank"
                     >
                         <span class="flex items-center gap-3">
